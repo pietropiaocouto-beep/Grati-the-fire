@@ -1,0 +1,267 @@
+<!DOCTYPE html>  <html lang="pt-BR">    
+<head>    
+<meta charset="UTF-8">    
+<meta name="viewport" content="width=device-width, initial-scale=1.0">    
+<title>The Fire! 🔥 – Official Shop (VERSÃO GRÁTIS)</title>  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">    
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">  <style>    
+body{    
+    margin:0;    
+    background:#000;    
+    font-family:'Orbitron',sans-serif;    
+    display:flex;    
+    justify-content:center;    
+    align-items:center;    
+    height:100vh;    
+}    
+.container{    
+    display:flex;    
+    width:380px;    
+    background:#111;    
+    border-radius:20px;    
+    box-shadow:0 0 8px #ffffff18; /* reduzido */    
+    overflow:hidden;    
+}    
+.menu{    
+    width:70px;    
+    background:#0a0a0a;    
+    display:flex;    
+    flex-direction:column;    
+    align-items:center;    
+    padding:15px 0;    
+    gap:20px;    
+}    
+.menu i{    
+    color:#aaa;    
+    font-size:20px;    
+    cursor:pointer;    
+    transition:0.3s;    
+    opacity:0.5;    
+}    
+.menu i.ativo{    
+    opacity:1;    
+    transform:scale(1.15);    
+    text-shadow:0 0 4px #ffffff30; /* reduzido */    
+    color:#fff;    
+}    
+.painel{    
+    flex:1;    
+    padding:20px;    
+    color:white;    
+    overflow-y:auto;    
+}    
+.titulo{    
+    text-align:center;    
+    font-size:18px;    
+    color:#fff;    
+    margin-bottom:15px;    
+}    
+.card{    
+    background:#1a1a1a;    
+    padding:15px;    
+    border-radius:15px;    
+    margin-bottom:15px;    
+    box-shadow:0 0 5px #ffffff10; /* reduzido */    
+}    
+.card h3{    
+    margin:0;    
+    font-size:14px;    
+    color:#fff;    
+}    
+.descricao{    
+    font-size:12px;    
+    opacity:0.6;    
+    margin-bottom:15px;    
+}    
+.switch{    
+    display:flex;    
+    justify-content:space-between;    
+    align-items:center;    
+    margin:12px 0;    
+}    
+.info{    
+    display:flex;    
+    flex-direction:column;    
+}    
+.info strong{    
+    font-size:13px;    
+}    
+.info small{    
+    font-size:11px;    
+    opacity:0.6;    
+}    
+.toggle{    
+    width:40px;    
+    height:20px;    
+    background:#333;    
+    border-radius:20px;    
+    position:relative;    
+    cursor:pointer;    
+    transition:0.3s;    
+}    
+.toggle::before{    
+    content:"";    
+    position:absolute;    
+    width:16px;    
+    height:16px;    
+    background:white;    
+    border-radius:50%;    
+    top:2px;    
+    left:2px;    
+    transition:0.3s;    
+}    
+.toggle.ativo{    
+    background:#fff;    
+    box-shadow:0 0 4px #ffffff30; /* reduzido */    
+}    
+.toggle.ativo::before{    
+    left:22px;    
+}    
+.opcao{    
+    display:flex;    
+    justify-content:space-between;    
+    align-items:center;    
+    padding:12px;    
+    margin-top:10px;    
+    background:#111;    
+    border-radius:15px;    
+    cursor:pointer;    
+}    
+.radio{    
+    width:18px;    
+    height:18px;    
+    border:2px solid #fff;    
+    border-radius:50%;    
+}    
+.radio.ativo{    
+    background:#fff;    
+    box-shadow:0 0 4px #ffffff30; /* reduzido */    
+}    
+.hertz{    
+    display:flex;    
+    justify-content:space-between;    
+    margin-top:10px;    
+}    
+.hz-btn{    
+    flex:1;    
+    margin:5px;    
+    padding:6px;    
+    background:#111;    
+    border-radius:10px;    
+    text-align:center;    
+    cursor:pointer;    
+    font-size:12px;    
+}    
+.hz-btn.ativo{    
+    background:#fff;    
+    color:#000;    
+    box-shadow:0 0 4px #ffffff30; /* reduzido */    
+}    
+.aba{ display:none; }    
+.aba.ativa{ display:block; }    
+</style>  </head>  <body>  <div class="container">  <div class="menu">    
+<i class="fas fa-crosshairs ativo" onclick="trocarAba(0,this)"></i>    
+<i class="fas fa-bolt" onclick="trocarAba(1,this)"></i>    
+<i class="fas fa-sliders-h" onclick="trocarAba(2,this)"></i>    
+<i class="fas fa-star" onclick="trocarAba(3,this)"></i>    
+</div>  <div class="painel">    
+<div class="titulo">The Fire! 🔥 – Official Shop (VERSÃO GRÁTIS)</div>  <!-- GUI 1 -->  <div class="aba ativa">    
+<div class="card">    
+<h3>Controle de Mira</h3>    
+<div class="descricao">Configuração de precisão e estabilidade</div>  <div class="switch">    
+<div class="info">    
+<strong>Controle de Recoil</strong>    
+<small>Reduz o recuo da arma</small>    
+</div>    
+<div class="toggle ativo" onclick="ativar(this)"></div>    
+</div>  <div class="switch">    
+<div class="info">    
+<strong>Ajuste de Precisão</strong>    
+<small>Melhora estabilidade do controle</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  <div class="switch">    
+<div class="info">    
+<strong>Suavização Avançada</strong>    
+<small>Movimentos mais suaves</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  </div>    
+</div>  <!-- GUI 2 -->  <div class="aba">    
+<div class="card">    
+<h3>Controle de Arrasto</h3>    
+<div class="descricao">Ajuste a sensibilidade de movimento</div>  <div class="opcao" onclick="selecionar(this)">    
+<span>Curto</span>    
+<div class="radio ativo"></div>    
+</div>  <div class="opcao" onclick="selecionar(this)">    
+<span>Médio</span>    
+<div class="radio"></div>    
+</div>  <div class="opcao" onclick="selecionar(this)">    
+<span>Longo</span>    
+<div class="radio"></div>    
+</div>  </div>    
+</div>  <!-- GUI 3 -->  <div class="aba">    
+<div class="card">    
+<h3>Otimização de Performance</h3>    
+<div class="descricao">Maximize o desempenho do sistema</div>  <div class="switch">    
+<div class="info">    
+<strong>Estabilização de Tela</strong>    
+<small>Reduz micro travamentos</small>    
+</div>    
+<div class="toggle ativo" onclick="ativar(this)"></div>    
+</div>  <div class="switch">    
+<div class="info">    
+<strong>Redução de Input Lag</strong>    
+<small>Resposta mais rápida</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  <h3 style="margin-top:15px;">Taxa de Hertz</h3>  <div class="hertz">    
+<div class="hz-btn ativo" onclick="selecionarHz(this)">60 Hz</div>    
+<div class="hz-btn" onclick="selecionarHz(this)">90 Hz</div>    
+<div class="hz-btn" onclick="selecionarHz(this)">120 Hz</div>    
+<div class="hz-btn" onclick="selecionarHz(this)">144 Hz</div>    
+</div>  </div>    
+</div>  <!-- GUI 4 -->  <div class="aba">    
+<div class="card">    
+<h3>Modo Pro Player</h3>    
+<div class="descricao">Configuração profissional completa</div>  <div class="switch">    
+<div class="info">    
+<strong>Pacote Profissional</strong>    
+<small>Ativa recursos avançados</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  <div class="switch">    
+<div class="info">    
+<strong>Estabilização Máxima</strong>    
+<small>Precisão e controle avançado</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  <div class="switch">    
+<div class="info">    
+<strong>Otimização Extra</strong>    
+<small>Melhora desempenho geral</small>    
+</div>    
+<div class="toggle" onclick="ativar(this)"></div>    
+</div>  </div>    
+</div>  </div>    
+</div>  <script>    
+function ativar(elemento){    
+elemento.classList.toggle("ativo");    
+}    
+function selecionar(el){    
+document.querySelectorAll(".radio").forEach(r=>r.classList.remove("ativo"));    
+el.querySelector(".radio").classList.add("ativo");    
+}    
+function selecionarHz(el){    
+document.querySelectorAll(".hz-btn").forEach(b=>b.classList.remove("ativo"));    
+el.classList.add("ativo");    
+}    
+function trocarAba(index,icone){    
+let abas=document.querySelectorAll(".aba");    
+let icones=document.querySelectorAll(".menu i");    
+abas.forEach(a=>a.classList.remove("ativa"));    
+icones.forEach(i=>i.classList.remove("ativo"));    
+abas[index].classList.add("ativa");    
+icone.classList.add("ativo");    
+}    
+</script>  </body>    
+</html>
